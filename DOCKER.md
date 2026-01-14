@@ -60,8 +60,9 @@ This will:
 - Start a local MariaDB database on port 3306
 - Build and start the API (NestJS) service on port 3001
 - Build and start the Web (Next.js) service on port 3000
+- **Automatically set up the database schema and seed initial data** (admin user)
 
-**Important:** After starting, run database migrations (see Database Setup below).
+The database setup happens automatically when the API container starts. No manual migration steps are required!
 
 ## Development Mode
 
@@ -79,42 +80,35 @@ docker-compose -f docker-compose.dev.yml up --build
 
 ## Database Setup
 
-The database is automatically created when you start the services. However, you need to run migrations and seed data:
+**The database is automatically set up when you start the containers!** The API container includes an entrypoint script that:
+1. Waits for the database to be ready
+2. Creates/updates the database schema using `prisma db push`
+3. Seeds the database with initial data (admin user)
 
-### Run Migrations
+**Default Admin Credentials:**
+- Email: `admin@example.com`
+- Password: `admin123`
 
-**Windows:**
+### Manual Database Operations (Optional)
+
+If you need to manually run database operations:
+
+**Run Migrations (for development):**
 ```powershell
-docker compose exec api npx prisma migrate deploy
+# Windows
+docker compose exec api npx prisma migrate dev
+
+# Linux/Mac
+docker-compose exec api npx prisma migrate dev
 ```
 
-**Linux/Mac:**
-```bash
-docker-compose exec api npx prisma migrate deploy
-```
-
-Or for development:
-
-**Windows:**
+**Re-seed Database:**
 ```powershell
-docker compose -f docker-compose.dev.yml exec api npx prisma migrate dev
-```
+# Windows
+docker compose exec api node dist/prisma/seed.js
 
-**Linux/Mac:**
-```bash
-docker-compose -f docker-compose.dev.yml exec api npx prisma migrate dev
-```
-
-### Seed Database
-
-**Windows:**
-```powershell
-docker compose exec api npm run prisma:seed
-```
-
-**Linux/Mac:**
-```bash
-docker-compose exec api npm run prisma:seed
+# Linux/Mac
+docker-compose exec api node dist/prisma/seed.js
 ```
 
 ### Access Database

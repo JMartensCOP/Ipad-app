@@ -59,6 +59,9 @@ COPY --from=builder --chown=nestjs:nodejs /app/apps/api/package.json ./package.j
 COPY --from=builder --chown=nestjs:nodejs /app/apps/api/prisma ./prisma
 COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules
 
+# Copy entrypoint script
+COPY apps/api/docker-entrypoint.sh ./docker-entrypoint.sh
+RUN chmod +x ./docker-entrypoint.sh && chown nestjs:nodejs ./docker-entrypoint.sh
 
 USER nestjs
 
@@ -66,5 +69,6 @@ EXPOSE 3001
 
 ENV PORT=3001
 
+ENTRYPOINT ["./docker-entrypoint.sh"]
 CMD ["node", "dist/src/main.js"]
 
