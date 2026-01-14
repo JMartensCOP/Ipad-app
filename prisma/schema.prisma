@@ -1,0 +1,111 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  viewer
+  operator
+  admin
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  role      UserRole @default(viewer)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  auditLogs AuditLog[]
+}
+
+model Device {
+  id            String   @id @default(cuid())
+  rgCode        String   @unique
+  type          String
+  generation    Int
+  grading       String
+  storage       String
+  managementStatus String
+  supplier      String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  damages      DeviceDamage[]
+  auditLogs    AuditLog[]
+}
+
+model DamageCode {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  name        String?
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  deviceDamages DeviceDamage[]
+}
+
+model DeviceDamage {
+  id          String   @id @default(cuid())
+  deviceId    String
+  damageCodeId String
+  createdAt   DateTime @default(now())
+
+  device      Device     @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  damageCode  DamageCode @relation(fields: [damageCodeId], references: [id], onDelete: Cascade)
+
+  @@unique([deviceId, damageCodeId])
+}
+
+model OptionCategory {
+  id          String   @id @default(cuid())
+  name        String   @unique // 'type', 'generation', 'grading', 'storage', 'managementStatus', 'supplier'
+  displayName String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  options     Option[]
+}
+
+model Option {
+  id          String   @id @default(cuid())
+  categoryId  String
+  value       String
+  label       String?
+  active      Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category    OptionCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, value])
+  @@index([categoryId])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  userId      String?
+  deviceId    String?
+  action      String   // 'create', 'update', 'print', 'delete'
+  details     Json?
+  createdAt   DateTime @default(now())
+
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  device      Device?  @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([deviceId])
+  @@index([createdAt])
+}
+

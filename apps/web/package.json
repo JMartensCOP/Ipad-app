@@ -1,0 +1,29 @@
+{
+  "name": "@ipad-app/web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@ipad-app/config": "*",
+    "@ipad-app/ui": "*",
+    "next": "14.0.4",
+    "qrcode.react": "^3.1.0",
+    "react": "^18.2.0",
+    "react-barcode": "^1.6.1",
+    "react-dom": "^18.2.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.4",
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "eslint": "^8.54.0",
+    "eslint-config-next": "14.0.4",
+    "typescript": "^5.2.2"
+  }
+}
