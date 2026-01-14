@@ -47,6 +47,9 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 
+# Install OpenSSL and libc6-compat for Prisma
+RUN apk add --no-cache openssl libc6-compat
+
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nestjs
 
@@ -56,11 +59,12 @@ COPY --from=builder --chown=nestjs:nodejs /app/apps/api/package.json ./package.j
 COPY --from=builder --chown=nestjs:nodejs /app/apps/api/prisma ./prisma
 COPY --from=builder --chown=nestjs:nodejs /app/node_modules ./node_modules
 
+
 USER nestjs
 
 EXPOSE 3001
 
 ENV PORT=3001
 
-CMD ["node", "dist/main.js"]
+CMD ["node", "dist/src/main.js"]
 

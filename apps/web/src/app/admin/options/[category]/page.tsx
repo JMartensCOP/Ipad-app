@@ -129,7 +129,7 @@ export default function OptionsPage() {
     setEditingId(item.id);
     setFormData({
       value: 'value' in item ? item.value : item.code,
-      label: item.label || item.name || '',
+      label: ('label' in item ? item.label : item.name) || '',
       active: item.active,
       sortOrder: item.sortOrder,
     });
@@ -171,8 +171,10 @@ export default function OptionsPage() {
           </div>
 
           {(isCreating || editingId) && (
-            <Card style={{ marginBottom: '2rem', backgroundColor: 'rgba(133, 211, 146, 0.1)' }}>
-              <h3>{editingId ? 'bewerk optie' : 'nieuwe optie'}</h3>
+            <div style={{ marginBottom: '2rem' }}>
+              <div style={{ backgroundColor: 'rgba(133, 211, 146, 0.1)', padding: '1rem', borderRadius: '0.5rem' }}>
+                <Card>
+                  <h3>{editingId ? 'bewerk optie' : 'nieuwe optie'}</h3>
               <Input
                 label={category === 'damage-codes' ? 'code' : 'waarde'}
                 value={formData.value}
@@ -217,7 +219,9 @@ export default function OptionsPage() {
                   {editingId ? 'opslaan' : 'aanmaken'}
                 </Button>
               </div>
-            </Card>
+                </Card>
+              </div>
+            </div>
           )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -236,7 +240,7 @@ export default function OptionsPage() {
               >
                 <div>
                   <strong>{'value' in item ? item.value : item.code}</strong>
-                  {item.label || item.name ? ` - ${item.label || item.name}` : ''}
+                  {('label' in item ? item.label : item.name) ? ` - ${'label' in item ? item.label : item.name}` : ''}
                   {!item.active && <span style={{ marginLeft: '1rem', color: '#999' }}>(inactief)</span>}
                   <span style={{ marginLeft: '1rem', color: '#666', fontSize: '0.875rem' }}>
                     volgorde: {item.sortOrder}

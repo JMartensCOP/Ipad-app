@@ -137,8 +137,10 @@ export default function UsersPage() {
           </div>
 
           {(isCreating || editingId) && (
-            <Card style={{ marginBottom: '2rem', backgroundColor: 'rgba(133, 211, 146, 0.1)' }}>
-              <h3>{editingId ? 'bewerk gebruiker' : 'nieuwe gebruiker'}</h3>
+            <div style={{ marginBottom: '2rem' }}>
+              <div style={{ backgroundColor: 'rgba(133, 211, 146, 0.1)', padding: '1rem', borderRadius: '0.5rem' }}>
+                <Card>
+                  <h3>{editingId ? 'bewerk gebruiker' : 'nieuwe gebruiker'}</h3>
               <Input
                 type="email"
                 label="email"
@@ -181,7 +183,9 @@ export default function UsersPage() {
                   {editingId ? 'opslaan' : 'aanmaken'}
                 </Button>
               </div>
-            </Card>
+                </Card>
+              </div>
+            </div>
           )}
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
