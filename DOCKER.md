@@ -37,10 +37,40 @@ PORT=3001
 FRONTEND_URL="http://localhost:3000"
 
 # Frontend Configuration
+# For local access only:
 NEXT_PUBLIC_API_URL="http://localhost:3001"
+# For LAN access, replace with your server's IP address:
+# NEXT_PUBLIC_API_URL="http://192.168.1.100:3001"
 ```
 
 **Note:** The `DATABASE_URL` is automatically set to use the local Docker database. You don't need to set it manually.
+
+### LAN Access Configuration
+
+To make the application accessible from other devices on your local network:
+
+1. **Find your server's IP address:**
+   - Windows: Run `ipconfig` in PowerShell and look for "IPv4 Address"
+   - Linux/Mac: Run `ifconfig` or `ip addr` and look for your network interface IP
+
+2. **Update `.env` file:**
+   ```env
+   # Replace with your actual LAN IP address
+   NEXT_PUBLIC_API_URL="http://192.168.1.100:3001"
+   FRONTEND_URL="http://192.168.1.100:3000"
+   ```
+
+3. **Rebuild the containers:**
+   ```bash
+   docker compose down
+   docker compose up -d --build
+   ```
+
+4. **Access from other devices:**
+   - Open `http://YOUR_SERVER_IP:3000` in a browser on any device on the same network
+   - Example: `http://192.168.1.100:3000`
+
+**Important:** The `NEXT_PUBLIC_API_URL` is baked into the frontend during build time. You must set it before building. If you change it, you need to rebuild the containers.
 
 ## Production Build
 

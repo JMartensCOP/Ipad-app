@@ -3,7 +3,7 @@ services:
     image: mariadb:10.11
     container_name: ipad-app-db
     ports:
-      - "3306:3306"
+      - "0.0.0.0:3306:3306"
     environment:
       - MYSQL_ROOT_PASSWORD=${DB_ROOT_PASSWORD:-rootpassword}
       - MYSQL_DATABASE=${DB_NAME:-ipad_registration}
@@ -25,7 +25,7 @@ services:
       dockerfile: apps/api/Dockerfile
     container_name: ipad-app-api
     ports:
-      - "3001:3001"
+      - "0.0.0.0:3001:3001"
     environment:
       - NODE_ENV=production
       - PORT=3001
@@ -54,7 +54,7 @@ services:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:3001}
     container_name: ipad-app-web
     ports:
-      - "3000:3000"
+      - "0.0.0.0:3000:3000"
     environment:
       - NODE_ENV=production
       - PORT=3000

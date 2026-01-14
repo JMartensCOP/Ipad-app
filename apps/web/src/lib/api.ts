@@ -48,7 +48,17 @@ class ApiClient {
   private token: string | null = null;
 
   constructor() {
-    this.baseUrl = API_URL;
+    // Determine API URL dynamically in browser
+    if (typeof window !== 'undefined') {
+      // Use same hostname as frontend, but with API port
+      const host = window.location.hostname;
+      const protocol = window.location.protocol;
+      this.baseUrl = `${protocol}//${host}:3001`;
+    } else {
+      // Server-side: use environment variable or fallback
+      this.baseUrl = API_URL;
+    }
+    
     if (typeof window !== 'undefined') {
       this.token = localStorage.getItem('token');
     }
