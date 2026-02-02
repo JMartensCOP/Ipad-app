@@ -90,6 +90,7 @@ async function main() {
     { code: 'W', name: 'Wifi' },
     { code: 'H', name: 'Housing' },
     { code: 'I', name: 'Intern' },
+    { code: 'HB', name: 'Home button' },
   ];
 
   for (let i = 0; i < damageCodes.length; i++) {
